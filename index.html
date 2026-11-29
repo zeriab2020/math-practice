@@ -2853,7 +2853,12 @@ const BODIES=[
  {k:"Classic",g:"Classic racers",p:"M8 22 Q10 15 30 14.5 L70 14.5 Q92 15 97 20 Q92 24 70 24.4 L30 24.4 Q10 24.4 8 22 Z",gl:"",w:[20,80],r:7.2,open:1,nowing:1},
  {k:"Buggy",g:"Buggies",p:"M14 24.6 L20 18 L40 16 L60 16 L78 18 L88 22 L88 24.6 Z",gl:"",w:[22,78],r:7.5,cage:1,nowing:1,knob:1},
  {k:"Concept",g:"Concept cars",p:"M3 22 Q6 14 30 12 Q55 6 78 13 Q96 18 98 22 Q97 25 90 25 L6 25 Q3 24.5 3 22 Z",gl:"M34 12.6 Q55 7.6 74 13.4 L36 14.4 Z",w:[24,80],r:5.6,skirt:1,wx:5,wy:16.5},
- {k:"Van",g:"Race vans",p:"M4 24.6 L4 9 Q4 6 8 6 L66 6 L82 13 L96 15.5 L97 24.6 Z",gl:"M66 8 L80 14 L66 14 Z M12 9 L26 9 L26 14 L12 14 Z M30 9 L44 9 L44 14 L30 14 Z M48 9 L62 9 L62 14 L48 14 Z",w:[20,82],r:6,wx:5,wy:7}];
+ {k:"Van",g:"Race vans",p:"M4 24.6 L4 9 Q4 6 8 6 L66 6 L82 13 L96 15.5 L97 24.6 Z",gl:"M66 8 L80 14 L66 14 Z M12 9 L26 9 L26 14 L12 14 Z M30 9 L44 9 L44 14 L30 14 Z M48 9 L62 9 L62 14 L48 14 Z",w:[20,82],r:6,wx:5,wy:7},
+ {k:"Formula",g:"Formula cars",p:"M5 22.8 L9 19.4 L28 18.4 L38 14.6 L52 13.4 L60 16.4 L84 18.2 L97 20.8 L97 22.8 L60 23.4 L30 23.6 Z",gl:"",w:[17,83],r:6.8,open:1,wx:3,wy:19,front:1},
+ {k:"Pickup",g:"Pickup trucks",p:"M4 25 L4 15 L42 15 L45 8 L64 8 L72 14 L94 15.5 L97 19 L97 25 Z",gl:"M47 9.6 L62 9.6 L68 14 L46 14 Z",w:[20,80],r:6.8,wx:5,wy:15,bed:1},
+ {k:"Sedan",g:"Sedans",p:"M3 25 L4 18 L18 16 L30 10 L58 9.6 L72 15.6 L92 16.6 L97 20 L97 25 Z",gl:"M32 11.6 L44 11.4 L44 15.6 L26 15.8 Z M47 11.4 L57 11.4 L66 15.6 L47 15.6 Z",w:[21,80],r:6,wx:5,wy:17.5},
+ {k:"Hatch",g:"Hot hatches",p:"M5 25 L5 12 Q6 9 12 9 L50 9 L64 15 L92 16 L96 20 L96 25 Z",gl:"M14 11 L48 11 L58 15.2 L12 15.2 Z",w:[22,78],r:6.4,wx:6,wy:10},
+ {k:"Arrow",g:"Hypercars",p:"M2 25 L3 21 L38 18.4 L58 13 L70 12.8 L98 22 L97 25 Z",gl:"M59 14.2 L69 14 L77 17.4 L56 17.6 Z",w:[22,82],r:5.8,wx:4,wy:20.4}];
 const LIVERY=[
  (a)=>"",
  (a)=>`<rect x="0" y="18.6" width="100" height="2.6" fill="${a}"/>`,
@@ -2865,10 +2870,15 @@ const LIVERY=[
  (a)=>[30,40,50].map(x=>`<path d="M${x} 16 L${x+5} 20 L${x} 24" stroke="${a}" stroke-width="1.8" fill="none"/>`).join(""),
  (a,num)=>`<circle cx="50" cy="20" r="4.4" fill="#fff" stroke="${a}" stroke-width="1"/><text x="50" y="22.2" font-size="5.6" font-weight="800" text-anchor="middle" fill="#111" font-family="Arial,sans-serif">${num}</text>`,
  (a)=>`<rect x="0" y="0" width="100" height="15.4" fill="${a}"/>`,
- (a)=>[[20,19],[34,21],[46,18],[60,21],[72,19],[86,20],[28,23],[54,23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${a}"/>`).join("")];
-const LIVN=["","stripe","twin stripes","slash","two-tone","flames","checkers","arrows","number","top color","spots"];
+ (a)=>[[20,19],[34,21],[46,18],[60,21],[72,19],[86,20],[28,23],[54,23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${a}"/>`).join(""),
+ (a)=>[10,24,38,52,66,80].map(x=>`<path d="M${x} 30 L${x+8} 0 L${x+11} 0 L${x+3} 30 Z" fill="${a}"/>`).join(""),
+ (a)=>`<path d="M36 13 L50 13 L45 18.6 L54 18.6 L38 27 L42 20.6 L33 20.6 Z" fill="${a}"/>`,
+ (a)=>[[28,19],[44,21.5],[60,18.6],[76,21]].map(([x,y])=>`<path d="M${x} ${y-2.6} L${x+.8} ${y-.8} L${x+2.6} ${y-.6} L${x+1.2} ${y+.6} L${x+1.6} ${y+2.4} L${x} ${y+1.4} L${x-1.6} ${y+2.4} L${x-1.2} ${y+.6} L${x-2.6} ${y-.6} L${x-.8} ${y-.8} Z" fill="${a}"/>`).join(""),
+ (a)=>`<polyline points="0,20 8,17 16,21 24,17 32,21 40,17 48,21 56,17 64,21 72,17 80,21 88,17 96,21 104,17" stroke="${a}" stroke-width="1.6" fill="none"/>`,
+ (a,num)=>`<rect x="40" y="0" width="12" height="32" fill="${a}"/><text x="46" y="22.4" font-size="6.4" font-weight="800" text-anchor="middle" fill="#fff" stroke="#111" stroke-width=".3" font-family="Arial,sans-serif">${num}</text>`];
+const LIVN=["","stripe","twin stripes","slash","two-tone","flames","checkers","arrows","number","top color","spots","pinstripes","lightning","stars","zigzag","race band"];
 function wheelMix(x,y,r,a,s,knob){const t=knob?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="1.6 1.6"/>`:"";
- const rim=s===0?`<circle cx="${x}" cy="${y}" r="${(r*.5).toFixed(1)}" fill="${a}"/>`:s===1?`<circle cx="${x}" cy="${y}" r="${(r*.55).toFixed(1)}" fill="#ccc"/>`+[0,72,144,216,288].map(d=>{const q=d*Math.PI/180;return `<line x1="${x}" y1="${y}" x2="${(x+r*.55*Math.cos(q)).toFixed(1)}" y2="${(y+r*.55*Math.sin(q)).toFixed(1)}" stroke="#555" stroke-width=".7"/>`}).join(""):s===2?`<circle cx="${x}" cy="${y}" r="${(r*.62).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${(r*.3).toFixed(1)}" fill="#bbb"/>`:`<circle cx="${x}" cy="${y}" r="${(r*.6).toFixed(1)}" fill="none" stroke="${a}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.2" fill="#ddd"/>`;
+ const rim=s===0?`<circle cx="${x}" cy="${y}" r="${(r*.5).toFixed(1)}" fill="${a}"/>`:s===1?`<circle cx="${x}" cy="${y}" r="${(r*.55).toFixed(1)}" fill="#ccc"/>`+[0,72,144,216,288].map(d=>{const q=d*Math.PI/180;return `<line x1="${x}" y1="${y}" x2="${(x+r*.55*Math.cos(q)).toFixed(1)}" y2="${(y+r*.55*Math.sin(q)).toFixed(1)}" stroke="#555" stroke-width=".7"/>`}).join(""):s===2?`<circle cx="${x}" cy="${y}" r="${(r*.62).toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${(r*.3).toFixed(1)}" fill="#bbb"/>`:s===3?`<circle cx="${x}" cy="${y}" r="${(r*.6).toFixed(1)}" fill="none" stroke="${a}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.2" fill="#ddd"/>`:s===4?[0,120,240].map(d=>{const q=d*Math.PI/180;return `<line x1="${x}" y1="${y}" x2="${(x+r*.6*Math.cos(q)).toFixed(1)}" y2="${(y+r*.6*Math.sin(q)).toFixed(1)}" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/>`}).join("")+`<circle cx="${x}" cy="${y}" r="1.1" fill="#eee"/>`:`<circle cx="${x}" cy="${y}" r="${(r*.62).toFixed(1)}" fill="#e8e8e8"/><circle cx="${x}" cy="${y}" r="${(r*.42).toFixed(1)}" fill="${a}"/>`;
  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#111"/>${t}${rim}`}
 function wingMix(b,c,a,w){if(b.nowing||!w)return "";const x=b.wx,y=b.wy;
  if(w===1)return `<path d="M${x-2} ${y} L${x+10} ${y-3.4} L${x+14} ${y} Z" fill="${c}" stroke="rgba(0,0,0,.4)" stroke-width=".5"/>`;
@@ -2885,6 +2895,13 @@ CARDRAW.mix=(c,a,num,car)=>{const d=car.d,b=BODIES[d.b],id="cl"+(++_cid),y=31.6-
  if(b.gl)s+=`<path d="${b.gl}" fill="#1d2633" opacity=".9"/>`;
  if(b.open)s+=`<ellipse cx="46" cy="15.6" rx="7" ry="2.2" fill="#1d2633"/><circle cx="46" cy="12.6" r="3" fill="${a}"/><rect x="46.6" y="11.6" width="3" height="1.5" rx=".6" fill="#1d1d1d"/>`;
  if(b.scoop)s+=`<rect x="68" y="14.4" width="9" height="2.2" rx=".8" fill="#222"/>`;
+ if(b.front)s+=`<rect x="86" y="23" width="13" height="1.6" rx=".6" fill="${a}"/><rect x="97.4" y="20.4" width="1.6" height="4" fill="#222"/>`;
+ if(b.bed)s+=`<path d="M6 15 L40 15" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><rect x="10" y="12.4" width="22" height="2.6" rx=".8" fill="${a}"/>`;
+ const X=d.x||0;
+ if(X===1)s+=`<path d="M3 21.6 L-3 20.4 L0 22 L-3 23.4 L3 22.6 Z" fill="#ff9a1f"/><rect x="2.4" y="21" width="3" height="1.8" rx=".6" fill="#777"/>`;
+ if(X===2&&b.open)s+=`<path d="M52 15 L55 9.4 L61 9.4 L61 15.6 Z" fill="#222"/><rect x="56" y="10.4" width="4" height="2" rx=".6" fill="${a}"/>`;
+ else if(X===2){const top=b.k==="Van"?6:b.k==="Pickup"?8:b.k==="Hatch"?9:b.k==="Rally"?7:b.k==="Stocker"?9:b.k==="Sedan"?9.6:9;s+=`<rect x="44" y="${top-2.2}" width="10" height="2.2" rx="1" fill="#222"/><rect x="45" y="${top-1.8}" width="3.6" height="1.4" fill="#ff3b30"/><rect x="49.4" y="${top-1.8}" width="3.6" height="1.4" fill="#2e7dff"/>`}
+ if(X===3)s+=`<rect x="${b.w[0]+b.r+1}" y="24.2" width="${(b.w[1]-b.w[0]-2*b.r-2).toFixed(1)}" height="1.8" rx=".9" fill="#b8bec6" stroke="#666" stroke-width=".3"/>`;
  if(!b.open&&!b.cage)s+=`<path d="M${b.k==="Van"?94:89} ${b.k==="Van"?17:18} l6 1.8" stroke="#fff6c2" stroke-width="1.2" stroke-linecap="round"/>`;
  s+=b.skirt?wheelMix(b.w[1],y,b.r,a,d.wh):W;return s};
 (()=>{const adj=["Thunder","Storm","Blaze","Frost","Nitro","Turbo","Shadow","Solar","Lunar","Neon","Cyber","Rapid","Atomic","Cosmic","Inferno","Glacier","Titan","Falcon","Comet","Rocket","Jet","Volt","Ember","Aqua","Mega","Ultra","Star","Galaxy","Laser","Pixel","Tornado","Cyclone","Arctic","Desert","Jungle","Ocean","Magma","Crystal","Meteor","Quantum","Spark","Drift","Fury","Echo","Orbit","Zenith","Apex","Dash","Prism","Nova"];
@@ -2892,13 +2909,25 @@ CARDRAW.mix=(c,a,num,car)=>{const d=car.d,b=BODIES[d.b],id="cl"+(++_cid),y=31.6-
  const used=new Set(CARS.map(x=>x.n));
  for(let i=0;i<100;i++){const b=i%BODIES.length,d={b,l:(i*7+Math.floor(i/11))%LIVERY.length,wg:(i*3+Math.floor(i/11))%5,wh:(i*5+Math.floor(i/11))%4},[c,a]=pal[(i*5+Math.floor(i/11)*3)%pal.length];
   let n=`${adj[(i*7+Math.floor(i/11))%adj.length]} ${BODIES[b].k}`,k=2;while(used.has(n))n=`${adj[(i*7+Math.floor(i/11))%adj.length]} ${BODIES[b].k} ${k++}`;used.add(n);
-  CARS.push({p:0,n,t:"mix",c,a,num:(i*13)%98+2,d})}})();
+  CARS.push({p:0,n,t:"mix",c,a,num:(i*13)%98+2,d})}
+ /* 1000 more: every one a different combination of body, paint design, wing, wheels and extra */
+ const keyOf=d=>[d.b,d.l,BODIES[d.b].nowing?0:d.wg,d.wh,d.x||0].join("."),seen=new Set(CARS.filter(x=>x.t==="mix").map(x=>keyOf(x.d)));
+ let seed=20261129;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return Math.floor(seed/2147483648*n)};
+ const hsl=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,f=n=>l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return "#"+[0,8,4].map(n=>Math.round(255*f(n)).toString(16).padStart(2,"0")).join("")};
+ const tag=["","X","GT","R","S","Pro","Max","Evo","Sport","Turbo","One","Neo"];
+ let made=0,tries=0;while(made<1000&&tries<200000){tries++;const d={b:rnd(BODIES.length),l:rnd(LIVERY.length),wg:rnd(5),wh:rnd(6),x:rnd(4)};if(BODIES[d.b].nowing)d.wg=0;const k=keyOf(d);if(seen.has(k))continue;seen.add(k);
+  let c,a;if(rnd(3)){const h=rnd(360);c=hsl(h,55+rnd(40),35+rnd(25));a=rnd(2)?hsl((h+150+rnd(60))%360,80,55+rnd(25)):(rnd(2)?"#ffffff":"#111111")}else[c,a]=pal[rnd(pal.length)];
+  const base=`${adj[rnd(adj.length)]} ${BODIES[d.b].k}`;let n=base,t=1;while(used.has(n)){n=`${base} ${tag[t%tag.length]||""}${t>=tag.length?" "+(Math.floor(t/tag.length)+1):""}`.replace(/\s+/g," ").trim();t++}used.add(n);
+  CARS.push({p:0,n,t:"mix",c,a,num:rnd(98)+2,d});made++}})();
 const CARGRP={f1:"F1",hyper:"Hypercars",hyper2:"Hypercars",hyper3:"Hypercars",gt:"GT",rally:"Rally",drag:"Dragsters",kart:"Karts",stock:"Stock cars",truck:"Monster trucks"};
 const carGrp=x=>x.t==="mix"?BODIES[x.d.b].g:(CARGRP[x.t]||"F1");
-function dpGarage(){const car=myCar(),grps=[...new Set(CARS.map(carGrp))],g=view.gcat||carGrp(car),list=g==="All"?CARS:CARS.filter(x=>carGrp(x)===g);
- return `<section class="panel"><div class="row spread"><h2>🏁 Your garage</h2><span class="sub">${CARS.length} cars · driving <b>${esc(car.n)}</b></span></div><p class="sub" style="margin:0">Every car is unlocked. Pick a group, then tap a car to drive it.</p>
+const GPER=40;
+function dpGarage(){const car=myCar(),grps=[...new Set(CARS.map(carGrp))],g=view.gcat||carGrp(car),all=g==="All"?CARS:CARS.filter(x=>carGrp(x)===g),pages=Math.max(1,Math.ceil(all.length/GPER));
+ if(view.gpage==null){const ix=all.findIndex(x=>x.n===car.n);view.gpage=ix<0?0:Math.floor(ix/GPER)}const pg=Math.min(Math.max(0,view.gpage),pages-1),list=all.slice(pg*GPER,pg*GPER+GPER);
+ const nav=pages>1?`<div class="row gnav" style="justify-content:center;align-items:center;gap:10px;margin-top:8px"><button class="btn" data-gpage="${pg-1}" ${pg?"":"disabled"} aria-label="Previous page">◀ Back</button><span class="sub">Page <b>${pg+1}</b> of ${pages}</span><button class="btn" data-gpage="${pg+1}" ${pg<pages-1?"":"disabled"} aria-label="Next page">More ▶</button></div>`:"";
+ return `<section class="panel"><div class="row spread"><h2>🏁 Your garage</h2><span class="sub">${CARS.length} cars · driving <b>${esc(car.n)}</b></span></div><p class="sub" style="margin:0">Every car is unlocked. Pick a group, flip through the pages, then tap a car to drive it.</p>
  <div class="row gchips" role="group" aria-label="Car groups">${["All",...grps].map(x=>`<button class="btn${x===g?" primary":""}" data-gcat="${esc(x)}" aria-pressed="${x===g}">${esc(x)} <small>(${x==="All"?CARS.length:CARS.filter(y=>carGrp(y)===x).length})</small></button>`).join("")}<button class="btn" data-carrand="1">🎲 Surprise me</button></div>
- <div class="garage">${list.map(x=>{const sel=x.n===car.n;return `<button class="gcar${sel?" sel":""}" data-car="${esc(x.n)}" aria-pressed="${sel}">${carSVG(x,88)}<span>${esc(x.n)}</span><small>${sel?"Driving ✓":"Tap to drive"}</small></button>`}).join("")}</div></section>`}
+ ${nav}<div class="garage">${list.map(x=>{const sel=x.n===car.n;return `<button class="gcar${sel?" sel":""}" data-car="${esc(x.n)}" aria-pressed="${sel}">${carSVG(x,88)}<span>${esc(x.n)}</span><small>${sel?"Driving ✓":"Tap to drive"}</small></button>`}).join("")}</div>${nav}</section>`}
 function dpTrack(s){const done=s.items.filter(x=>x&&x.res).length,to=Math.round(100*done/s.plan.length),from=view.carAt==null?to:view.carAt;view.carTo=to;setTimeout(dpAnimCar,40);
  return `<div class="track" role="img" aria-label="Race progress: ${done} of ${s.plan.length} problems done"><div class="road"></div><div class="flag" title="Finish"></div><div class="rcar" id="dpcar" style="left:calc((100% - 96px) * ${from/100})">${carSVG(myCar(),76)}</div></div>`}
 function dpAnimCar(){const el=document.getElementById("dpcar");if(!el||view.carTo==null)return;el.style.left=`calc((100% - 96px) * ${view.carTo/100})`;if(view.carAt!=null&&view.carTo>view.carAt){el.classList.remove("boost");void el.offsetWidth;el.classList.add("boost")}view.carAt=view.carTo}
@@ -3080,8 +3109,9 @@ function dpReport(){const d=dpState(),P=lmShowAns,L=dpLogs(),now=Date.now(),wk=n
 
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const dd=b.dataset;
  if(dd.car){S.car=dd.car;save();render();return}
- if(dd.gcat){view.gcat=dd.gcat;render();return}
- if(dd.carrand){const o=CARS.filter(x=>x.n!==myCar().n),c=o[Math.floor(Math.random()*o.length)];S.car=c.n;view.gcat=carGrp(c);save();render();return}
+ if(dd.gcat){view.gcat=dd.gcat;view.gpage=0;render();return}
+ if(dd.gpage!==undefined){view.gpage=+dd.gpage;render();const gs=document.querySelector(".gchips");if(gs)gs.scrollIntoView({block:"start"});return}
+ if(dd.carrand){const o=CARS.filter(x=>x.n!==myCar().n),c=o[Math.floor(Math.random()*o.length)];S.car=c.n;view.gcat=carGrp(c);view.gpage=null;save();render();return}
  if(dd.dpnew){const s=dpNewSession(dd.dpnew,dd.dpid);dpOpen(dd.dpnew==="topic"?"ex":"cur")}
  else if(dd.dpgo){dpOpen(dd.dpgo)}
  else if(dd.dpread){const s=dpSess();if(s){const it=dpItem(s,s.i);it.read=1;view.t0=Date.now();save();render();window.scrollTo(0,0)}}

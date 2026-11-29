@@ -2959,7 +2959,7 @@ function dpPlace(sc){return sc>=90?["🥇","1st place! Champion driver!"]:sc>=80
 const DP_CHECK="Mathnasium checkup #6 (11/16/2026)";
 const LVN=["","Level 1 · Grade 5 review","Level 2 · Grade 6","Level 3 · Grade 6","Level 4 · Grade 6 (harder)","Level 5 · Grade 7"];
 const DP_DAY=20,DP_UP=2,DP_DOWN=2,DP_MASTER=4;
-const DP_START=6; /* parent set: lessons before this one count as done */
+const DP_START=8; /* parent set: lessons before this one count as done */
 function dpState(){S.dp=S.dp||{};const d=S.dp;d.lv=d.lv||{};d.st=d.st||{};d.days=d.days||{};
  DPT.forEach(t=>{if(!d.lv[t.id])d.lv[t.id]=parseInt(t.ck)>0?2:1;if(!d.st[t.id])d.st[t.id]={run:0,miss:0,top:0,n:0,ok:0,first:0,best:d.lv[t.id],last:0,start:d.lv[t.id]}});
  if(d.startAt!==DP_START){const pre=DPT.slice(0,DP_START-1).map(t=>t.id),now=Date.now();pre.forEach(id=>{const st=d.st[id];if(!st.passed&&!st.mastered){st.passed=now;st.byParent=1}});

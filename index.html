@@ -149,6 +149,7 @@ details summary{cursor:pointer;font-weight:700}
 .gchips{flex-wrap:wrap;gap:6px;margin-top:8px}.gchips .btn{padding:.35em .8em;font-size:14px}.gchips small{opacity:.7}
 .lsnlist{list-style:none;margin:.6em 0 0;padding:0;display:grid;gap:6px}.lsn{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px}.lsn.done{background:var(--good-soft)}.lsn.new{border-color:var(--accent);border-width:2.5px}.lsn-n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line)}.lsn-t{flex:1;min-width:0}.lsn .pill{flex:0 0 auto}
 .season{position:relative;height:84px;margin:.2em 4px 0}.sroad{position:absolute;left:0;right:0;top:54px;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#555 0 14px,#666 14px 28px);overflow:hidden}.sdone{height:100%;background:var(--good);opacity:.75}.sdot{position:absolute;top:50px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:11px;font-weight:700;display:grid;place-items:center;color:var(--ink,inherit)}.sdot.won{background:var(--good);border-color:var(--good);color:#fff}.sdot.now{border-color:var(--accent);border-width:3px;width:26px;height:26px;top:48px}.sflag{position:absolute;top:44px;transform:translateX(-50%);font-size:26px}.scar{position:absolute;top:28px;transform:translateX(-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}@media (max-width:520px){.sdot{width:17px;height:17px;font-size:9px;top:52px}.sdot.now{width:21px;height:21px;top:50px}}
+.bqtext{white-space:pre-line}.bqroad{position:relative;height:38px;margin:6px 28px 4px 0}.bqroad::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,#555 0 14px,#6b6b6b 14px 28px)}.bqfill{position:absolute;left:0;bottom:2px;height:10px;border-radius:5px;background:var(--good)}.bqcar{position:absolute;bottom:7px;line-height:0}.bqflag{position:absolute;right:-28px;bottom:0;font-size:22px;line-height:1}
 </style>
 </head>
 <body>
@@ -1930,7 +1931,7 @@ function parentActions(){
   <div class="tablewrap"><table id="lvtable"><thead><tr><th>Topic</th><th>Current level</th></tr></thead><tbody>${lvRows}</tbody></table></div>
   <div class="row">${topicBtns||'<span class="sub">Nothing to reset yet.</span>'}${topicBtns?'<button class="btn" data-reset="*">Reset everything</button>':""}</div>`;
 }
-function render(){exSync();app.innerHTML=view.name==="dp"?dpView():view.name==="lesson"?lessonView():view.name==="exam"&&exCur()?examView():view.name==="practice"?practice():view.name==="report"?report():view.name==="summary"?summary():home();const a=document.getElementById("ans")||document.getElementById("lmans")||document.getElementById("lmnext")||document.getElementById("dpans")||document.getElementById("dpnext");if(a)a.focus({preventScroll:true});}
+function render(){exSync();app.innerHTML=view.name==="dp"?dpView():view.name==="bq"?bqView():view.name==="lesson"?lessonView():view.name==="exam"&&exCur()?examView():view.name==="practice"?practice():view.name==="report"?report():view.name==="summary"?summary():home();const a=document.getElementById("ans")||document.getElementById("lmans")||document.getElementById("lmnext")||document.getElementById("dpans")||document.getElementById("dpnext")||document.getElementById("bqans")||document.getElementById("bqnext");if(a)a.focus({preventScroll:true});}
 
 /* ===== COURSE 2: LESSON-BY-LESSON MODE (original practice modeled on the book's lesson structure) ===== */
 const shuf=a=>a.slice().sort(()=>Math.random()-.5);
@@ -3022,7 +3023,7 @@ function dpHome(){const d=dpState(),c=d.cur,today=dpToday(),todayDone=c&&c.date=
  <ul class="sub" style="margin:.3em 0 .3em 1.2em;padding:0"><li>Every race is <b>${DP_TOPIC} questions on one topic</b>: read the lesson in the pit lane 📖, ${DP_TOPIC-DP_CHK} practice laps, then a graded <b>Topic check lap</b> 🏁 (${DP_CHK} questions, 1 try each, no hints).</li><li>Get all ${DP_CHK} check questions right to win the track and move on to the next topic. If not, you race the same topic again tomorrow.</li><li>Practice: you get 3 tries. A wrong answer = a pit stop 🔧 with a hint. After the 3rd try you see the correct answer and how to solve it, then a new problem of the same kind.</li><li>Every correct answer drives your car closer to the finish line. The race is timed and scored out of 100. Score 90+ for 🥇!</li></ul>
  ${p.focus.length?`<p style="margin:0">Today's track: ${focus} (${DP_TOPIC} questions) · lesson ${DPT.findIndex(t=>t.id===p.focus[0])+1} of ${DPT.length}.</p>`:`<p style="margin:0">Every topic is mastered! Today's race is a mixed review.</p>`}
  <div class="row">${btn}</div></section>
- ${dpLessons(0)}${dpGarage()}`}
+ ${bqHome()}${dpLessons(0)}${dpGarage()}`}
 function dpView(){const s=dpSess();if(!s)return home();return header()+(s.done?dpResults(s):dpQView(s))}
 function dpQView(s){const it=dpItem(s,s.i),q=it.q,T=DPBY[it.id],max=dpMax(q,it),n=it.tries.length,open=!it.res,ttl=s.kind==="topic"?`Extra practice: ${T.name}`:`🏁 Grand Prix · ${dpDayName(s.date)}`;
  const strip=`<div class="strip">${s.plan.map((_,j)=>{const x=s.items[j],ck=(s.kinds||[])[j]==="c";return `<button tabindex="-1" class="${x&&x.res&&x.chk?"tried":x&&x.res==="right"?(x.tries.length===1?"right":"tried"):x&&x.res==="missed"?"locked":""} ${j===s.i?"cur":""}" aria-label="${ck?"Topic check question":"Problem"} ${j+1}" disabled>${ck?"✓":j+1}</button>`}).join("")}</div>`;
@@ -3131,7 +3132,7 @@ function dpReport(){const d=dpState(),P=lmShowAns,L=dpLogs(),now=Date.now(),wk=n
  const miss=L.filter(l=>!l.ok||l.a>1).slice(-30).reverse();
  const missH=`<section class="panel"><h2>Problems he missed or needed a second try on</h2>${P?`<p class="sub" style="margin:0">Correct answers are showing (parent view). <button class="btn" data-lmhide="1">Hide answers</button></p>`:`<form id="dppf" class="row parent" autocomplete="off"><label for="dppin">Parent PIN to show the correct answers and levels</label><input id="dppin" type="password" inputmode="numeric" maxlength="8"><button class="btn" type="submit">Show answers</button></form><div id="dppm"></div>`}
  ${miss.length?miss.map(l=>`<details><summary>${esc(l.c)}${l.chk?" · topic check":""}${P?" · "+LVN[l.lv]:""} · ${l.ok?`right on try ${l.a}`:"missed"}${l.err&&l.err.length?" · "+[...new Set(l.err)].map(c=>DPERR[c].n).join(", "):""}</summary><p style="margin:.5em 0 0">${fmt(l.text)}</p><p class="sub" style="margin:0">His answers: ${(l.tries||[]).map(esc).join(" · ")} · time ${fmtT(l.ms||0)} · ${new Date(l.at).toLocaleString()}</p>${P?`<p style="margin:0">Correct answer: <b>${fmt(l.final)}</b></p>`:""}</details>`).join(""):`<div class="empty">None yet.</div>`}</section>`;
- return dpLessons(1)+week+pat+types+topics+daysH+missH}
+ return dpLessons(1)+bqReport()+week+pat+types+topics+daysH+missH}
 
 app.addEventListener("submit",e=>{if(!e.target.classList.contains("gjump"))return;e.preventDefault();const v=Math.round(+document.getElementById("gjn").value);if(v>=1&&v<=MEGA){view.gpage=Math.floor((v-1)/GPER);render()}});
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const dd=b.dataset;
@@ -3149,6 +3150,269 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
 app.addEventListener("submit",e=>{if(e.target.id==="dpf"){e.preventDefault();dpSubmit(document.getElementById("dpans").value)}
  else if(e.target.id==="dppf"){e.preventDefault();const v=document.getElementById("dppin").value.trim(),m=document.getElementById("dppm");if(!S.pin){m.innerHTML='<p class="fb info">Create a parent PIN first in “For parents” at the bottom of this page.</p>';return}if(v===S.pin){lmShowAns=true;render()}else m.innerHTML='<p class="fb no">Wrong PIN.</p>'}});
 setInterval(()=>{const el=document.getElementById("dptimer"),s=view.name==="dp"?dpSess():null;if(el&&s&&!s.done)el.textContent=fmtT((s.time||0)+Math.min(Date.now()-(view.t0||Date.now()),300000))},1000);
+
+/* ===== BOOK LESSON QUIZZES: Saxon Course 2 lessons (original problems in the book's style) ===== */
+const bqF=(n,d)=>{[n,d]=dRed(n,d);if(d===1)return String(n);const w=Math.floor(n/d);return w?`${w} ${n%d}/${d}`:`${n}/${d}`};
+const bqMix=(w,n,d)=>n?(w?`${w} ${DF(n,d)}`:DF(n,d)):String(w);
+const bqq=(type,text,answer,how,final,extra)=>Object.assign({type,text,answer:String(answer),how,steps:how,final:String(final)},extra||{});
+const bqAnd=a=>a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+", and "+a[a.length-1];
+const BQ_NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];
+const BQ_FW={2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],5:["fifth","fifths"],6:["sixth","sixths"],8:["eighth","eighths"],10:["tenth","tenths"],12:["twelfth","twelfths"]};
+const bqFracW=(n,d)=>{const w=`${BQ_NUMW[n]}-${n===1?BQ_FW[d][0]:BQ_FW[d][1]}`;return w[0].toUpperCase()+w.slice(1)};
+/* a mixed number w n/d that rounds to target (up = fraction more than 1/2, down = less than 1/2) */
+function bqNear(target,up){const d=pick([3,4,5,6,8]);let n;if(up&&target>1){do{n=R(1,d-1)}while(2*n<=d);return [target-1,n,d]}do{n=R(1,d-1)}while(2*n>=d);return [target,n,d]}
+const bqImp=(w,n,d)=>[w*d+n,d];
+function bqPexpStr(n){const c={};dPf(n).forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(Number).sort((a,b)=>a-b).map(p=>c[p]>1?p+dSup(c[p]):String(p)).join(" · ")}
+
+const BQG={
+mean:{name:"Mean (average)",r:"To find the mean (average), add all the numbers, then divide the sum by how many numbers there are.",
+ f(L){const c=L<=1?3:L===2?4:L===3?5:6;
+  const ctx=L>=4?pick([["volunteers collected bottles to recycle. The numbers of bottles they collected were","bottles collected per volunteer",[180,280],25],["classrooms had these numbers of students:","students per room",[20,32],4],["samples had these numbers of fruit flies:","fruit flies per sample",[60,95],10],["games, a basketball team scored","points per game",[60,95],12]]):null;
+  const span=ctx?ctx[2]:L<=2?[12,40]:[20,95],dv=ctx?ctx[3]:L<=2?6:9;
+  let v,m,t=0;do{m=R(span[0],span[1]);const dev=Array.from({length:c-1},()=>R(-dv,dv)),last=-dev.reduce((a,b)=>a+b,0);v=[...dev,last].map(x=>m+x);t++}while(t<200&&(v.some(x=>x<=0)||Math.abs(v[c-1]-m)>dv+3||new Set(v).size<c-1||v.every(x=>x===m)));
+  v=shuf(v);
+  if(L===5&&R(0,1)){const known=v.slice(0,c-1),miss=v[c-1];
+   return bqq("num",`The mean of ${c} numbers is ${m}. Five of the numbers are ${bqAnd(known.map(String))}. What is the sixth number?`,miss,[`If ${c} numbers have a mean of ${m}, then all ${c} numbers add up to ${m} × ${c}.`,`Add up the ${c-1} numbers you know.`,`Subtract that sum from the total for all ${c} numbers. What is left over is the missing number.`],miss)}
+  if(ctx){const lead=ctx[1]==="points per game"?`In ${c} ${ctx[0]} ${bqAnd(v.map(String))} points.`:`${BQ_NUMW[c][0].toUpperCase()+BQ_NUMW[c].slice(1)} ${ctx[0]} ${bqAnd(v.map(String))}.`;
+   return bqq("num",`${lead} What was the average number of ${ctx[1]}?`,m,[`Add all ${c} numbers together.`,`Divide the sum by ${c}, because there are ${c} numbers.`,`Check: the average must be between the smallest and largest number.`],m)}
+  return bqq("num",`What is the mean of ${bqAnd(v.map(String))}?`,m,[`Add all ${c} numbers together.`,`Divide the sum by ${c}, because there are ${c} numbers.`,`Check: the mean must be between the smallest and largest number.`],m)}},
+half:{name:"Average of two numbers",r:"The average of two numbers is the number exactly halfway between them. Add the two numbers and divide by 2.",
+ f(L){let a,b;
+  if(L<=2){a=R(2,9)*10;do{b=R(2,12)*10}while(b===a||(a+b)%20)}
+  else if(L<=4){a=R(11,80);do{b=R(11,99)}while(b===a||(a+b)%2)}
+  else{a=R(11,60)/10;do{b=R(11,90)/10}while(b===a||Math.round((a+b)*10)%2)}
+  if(a>b)[a,b]=[b,a];const v=dD((a+b)/2);
+  return bqq("num",pick([`What number is halfway between ${dD(a)} and ${dD(b)}?`,`What is the average of ${dD(a)} and ${dD(b)}?`]),v,[`Add the two numbers.`,`Divide the sum by 2.`,`Check: your answer should be the same distance from ${dD(a)} as from ${dD(b)}.`],v)}},
+range:{name:"What an average can be",r:"The average of a group of numbers is always between the smallest number and the largest number. It equals one of them only if all the numbers are the same.",
+ f(L){const lo=R(6,18)*5,hi=lo+R(2,6)*5,who=pick(["basketball team","bowling team","quiz team","class"]);
+  if(L>=4){let ins=new Set();while(ins.size<3)ins.add(R(lo+1,hi-1));const out=pick([lo-R(1,8),hi+R(1,8)]),opts=[...ins,out].sort((a,b)=>a-b).map(String);
+   return bqq("choice",`The ${who}'s scores were all different. The lowest score was ${lo} and the highest was ${hi}. Which of these could NOT be the average score?`,String(out),[`The average has to be more than the lowest score and less than the highest score.`,`Check each choice: is it between ${lo} and ${hi}?`],String(out),{options:opts})}
+  const ins=R(lo+1,hi-1),opts=[lo,ins,hi,hi+R(1,6)].map(String);
+  return bqq("choice",`A ${who}'s lowest score was ${lo} and its highest score was ${hi}. The scores were not all the same. Which of these could be the average score?`,String(ins),[`The average has to be more than the lowest score and less than the highest score.`,`A choice equal to the lowest or highest score can't be the average, because the scores were not all the same.`,`Cross out any choice that is ${lo} or less, or ${hi} or more.`],String(ins),{options:opts})}},
+roundw:{name:"Rounding whole numbers",r:"Underline the digit in the place you are rounding to, and circle the digit just to its right. If the circled digit is 5 or more, add 1 to the underlined digit. If it is 4 or less, leave the underlined digit the same. Then change the circled digit and every digit after it to zero.",
+ f(L){const P=[["ten",10],["hundred",100],["thousand",1000],["ten thousand",1e4],["million",1e6]];let pi,n;
+  do{if(L===1){pi=0;n=R(101,999)}else if(L===2){pi=pick([0,1]);n=R(1001,9999)}else if(L===3){pi=pick([1,2]);n=R(10001,99999)}else if(L===4){pi=pick([2,3]);n=R(100001,999999)}else{pi=pick([2,4]);n=pi===4?R(10,99)*1e6+R(1,999)*1e3+R(0,999):R(100001,999999)}}while(n%P[pi][1]===0);
+  const [pn,p]=P[pi],v=Math.round(n/p)*p;
+  return bqq("num",`Round ${comma(n)} to the nearest ${pn}.`,v,[`Underline the digit in the ${pn}s place and circle the digit just to its right.`,`If the circled digit is 5 or more, add 1 to the underlined digit. If it is 4 or less, leave the underlined digit alone.`,`Change the circled digit and every digit after it to zero.`],comma(v))}},
+roundm:{name:"Rounding mixed numbers",r:"To round a mixed number to the nearest whole number, look at the fraction. If the fraction is 1/2 or more, round up to the next whole number. If it is less than 1/2, keep the whole number.",
+ f(L){const d=pick(L<=2?[3,4,5,8]:[5,6,7,9,10,12]);let n;do{n=R(1,d-1)}while(2*n===d);const w=R(L<=2?1:3,L<=3?20:99);
+  if(L>=4&&R(0,2)===0){const x=R(w*100+1,w*100+99);if(x%100===50)return this.f(L);const v=Math.round(x/100);return bqq("num",`Round ${dD(x/100)} to the nearest whole number.`,v,[`Look at the digit in the tenths place (just after the decimal point).`,`If it is 5 or more, round up to the next whole number. If it is 4 or less, keep the whole number.`],v)}
+  const v=2*n>d?w+1:w;
+  return bqq("num",`Round ${bqMix(w,n,d)} to the nearest whole number.`,v,[`Look only at the fraction part, ${DF(n,d)}.`,`Half of the bottom number ${d} is ${dD(d/2)}. Compare the top number, ${n}, with ${dD(d/2)}.`,`If the fraction is ${DF(1,2)} or more, round up to the next whole number. If it is less than ${DF(1,2)}, keep the whole number.`],v)}},
+est:{name:"Estimating answers",r:"To estimate, first round each number the way the problem says. Then do the math with the rounded numbers. Rounded numbers are easy to work with in your head.",
+ f(L){const k=L<=1?0:L===2?pick([0,1]):L===3?pick([1,2]):L===4?pick([2,3]):pick([3,4,5]);let a,b,v;
+  const kth=()=>{let x;do{x=R(1100,9400)}while(Math.abs(x%1000-500)<60);return x};
+  if(k<=1){do{a=kth();b=kth()}while(k===1&&Math.round(a/1000)<=Math.round(b/1000));const ra=Math.round(a/1000)*1000,rb=Math.round(b/1000)*1000;v=k?ra-rb:ra+rb;
+   return bqq("num",k?`Estimate ${comma(a)} − ${comma(b)} by rounding each number to the nearest thousand before subtracting.`:`Mentally estimate the sum of ${comma(a)} and ${comma(b)} by rounding each number to the nearest thousand before adding.`,v,[`Round each number to the nearest thousand first.`,k?`Subtract the rounded numbers.`:`Add the rounded numbers.`],comma(v))}
+  if(k===2){const ha=R(2,9),tb=R(2,9);do{a=ha*100+R(-40,40)}while(a%100===0);do{b=tb*10+R(-4,4)}while(b%10===0);v=ha*100*tb*10;
+   return bqq("num",`Estimate ${a} × ${b}. Round ${a} to the nearest hundred and ${b} to the nearest ten, then multiply.`,v,[`Round ${a} to the nearest hundred and ${b} to the nearest ten.`,`Multiply the rounded numbers: multiply the front digits, then put on the zeros from both numbers.`],comma(v))}
+  if(k===3){const D=pick([20,30,40,50,60]);let T;do{T=R(2,9)}while((T*1000)%D);do{a=T*1000+R(-400,400)}while(a%1000===0);do{b=D+R(-4,4)}while(b%10===0);v=T*1000/D;
+   return bqq("num",`Estimate ${comma(a)} ÷ ${b}. Round ${comma(a)} to the nearest thousand and ${b} to the nearest ten, then divide.`,v,[`Round ${comma(a)} to the nearest thousand and ${b} to the nearest ten.`,`Divide the rounded numbers. You can cross off the same number of zeros from both numbers first.`],comma(v))}
+  if(k===4){const t1=R(2,7),t2=R(2,6),A=bqNear(t1,R(0,1)),B=bqNear(t2,R(0,1));v=t1*t2;
+   return bqq("num",`Describe how to estimate the product of ${bqMix(...A)} and ${bqMix(...B)}: round each mixed number to the nearest whole number, then multiply. What is the estimate?`,v,[`Round each mixed number: look at its fraction. ${DF(1,2)} or more rounds up; less than ${DF(1,2)} keeps the whole number.`,`Multiply the two rounded whole numbers.`],v)}
+  const rb=R(2,6),q=R(2,6),ra=rb*q,A=bqNear(ra,R(0,1)),B=bqNear(rb,R(0,1));v=q;
+  return bqq("num",`Estimate ${bqMix(...A)} ÷ ${bqMix(...B)} by rounding each mixed number to the nearest whole number before dividing.`,v,[`Round each mixed number to the nearest whole number.`,`Divide the first rounded number by the second.`],v)}},
+earea:{name:"Estimating area",r:"To estimate the area of a rectangle, round the length and the width to the nearest whole number, then multiply. If you rounded both sides down, the real area is more than your estimate. If you rounded both sides up, the real area is less.",
+ f(L){const up=R(0,1)===1,ta=R(3,9),tb=R(2,Math.min(8,ta)),A=bqNear(ta,up),B=bqNear(tb,up),thing=pick(["photograph","picture","card","tile","label"]);
+  if(L>=4){const opts=["More than the estimate","Less than the estimate"],ans=up?opts[1]:opts[0];
+   return bqq("choice",`A ${thing} is ${bqMix(...A)} in. long and ${bqMix(...B)} in. wide. Jen estimated its area by rounding each side to the nearest inch and multiplying. Is the actual area more than or less than her estimate?`,ans,[`Round each side to the nearest inch and notice whether you rounded it up or down.`,`If a side was rounded down, the real side is longer than the rounded side. If it was rounded up, the real side is shorter.`,`Longer sides make a bigger area; shorter sides make a smaller area.`],ans,{options:opts})}
+  const v=ta*tb;
+  return bqq("num",`A ${thing} is ${bqMix(...A)} in. long and ${bqMix(...B)} in. wide. Estimate its area by rounding each side to the nearest inch.`,v,[`Round the length and the width to the nearest whole inch.`,`Area = length × width. Multiply the two rounded numbers.`,`Area is measured in square inches.`],`${v} sq. in.`)}},
+lcm:{name:"Least common multiple (LCM)",r:"The least common multiple (LCM) is the smallest number that every number in the problem divides into evenly. You can list multiples of the largest number until one works, or use prime factorization: use each prime the most times it appears in any one number, then multiply.",
+ f(L){const sets=L===1?[[2,3],[3,4],[2,5],[4,5],[3,5]]:L===2?[[4,6],[6,8],[6,9],[8,12],[6,10],[9,12]]:L===3?[[4,6,8],[3,4,6],[2,5,6],[6,8,12],[4,5,10]]:L===4?[[18,36],[12,18],[27,36],[15,20],[16,24],[18,24]]:[[24,36],[18,30],[20,30,45],[12,16,18],[28,42]];
+  const s=pick(sets),v=s.reduce((a,b)=>a*b/gcd(a,b)),pf=L>=4;
+  return bqq("num",pf?`Use prime factorization to find the least common multiple (LCM) of ${bqAnd(s.map(String))}.`:`What is the least common multiple (LCM) of ${bqAnd(s.map(String))}?`,v,pf?[`Write each number as a product of prime numbers.`,`For each prime, count the most times it appears in any one of the numbers.`,`Multiply those primes together (each one that many times).`]:[`Start listing the multiples of the largest number, ${Math.max(...s)}.`,`Stop at the first multiple that ${s.length>2?"every other number divides":"the other number divides"} into evenly.`],v)}},
+pexp:{name:"Prime factorization",r:"Break the number into factors (a factor tree helps) until every factor is prime. Then write repeated primes with exponents, for example 2 · 2 · 2 = 2³. Type an exponent with ^, like 2^3 · 5^2.",
+ f(L){if(L>=4&&R(0,2)===0){const p=pick([20,30,40,50,60,70,80,90,12,15,25,11]);const n=p*p;return bqq("num",`Find √${comma(n)}.`,p,[`√${comma(n)} means: what number times itself equals ${comma(n)}?`,`Hint: write ${comma(n)} as a product of primes, then split the primes into two equal groups. One group is the square root.`],p)}
+  if(L===5&&R(0,1)){const k=pick([4,5,6]),w={4:"ten thousand",5:"one hundred thousand",6:"one million"}[k],n=Math.pow(10,k);return bqq("pexp",`The prime factorization of 1000 is 2³ · 5³. Write the prime factorization of ${w} using exponents.`,n,[`1000 = 10 · 10 · 10, and each 10 is 2 · 5.`,`Count how many 10s are multiplied to make ${w}.`,`Each 10 gives one 2 and one 5. Write the 2s and the 5s with exponents.`],bqPexpStr(n))}
+  const n=pick(L<=2?[24,36,40,48,54,72,100,75,90,60,84]:[120,144,180,200,225,240,360,400,500,600,675,800]);
+  return bqq("pexp",`Write the prime factorization of ${comma(n)} using exponents.`,n,[`Start a factor tree: split ${comma(n)} into two factors, then keep splitting until every branch ends in a prime number.`,`Collect the primes from smallest to largest.`,`Write repeated primes with an exponent (type ^ for the exponent).`],bqPexpStr(n))}},
+redpf:{name:"Reducing with prime factors",r:"Write the top number and the bottom number as products of primes. Cancel each prime that appears on both the top and the bottom. Multiply what is left on top and on the bottom.",
+ f(L){let a,b;do{b=R(3,L<=2?11:19);a=R(1,b-1)}while(gcd(a,b)!==1);const g=pick(L<=2?[4,6,8,9,12]:[8,12,16,18,24,36]),n=a*g,d=b*g;
+  return bqq("frac",`Write ${n} and ${d} as products of prime numbers. Then reduce ${DF(n,d)}.`,`${a}/${b}`,[`Write ${n} as a product of primes and ${d} as a product of primes.`,`Cancel (cross out) primes that are in both the top and the bottom, one pair at a time.`,`Multiply the primes that are left on the top, and the ones left on the bottom.`],DF(a,b))}},
+equiv:{name:"Equivalent fractions",r:"To make an equivalent fraction, multiply (or divide) the top and the bottom by the same number. Compare the two bottoms to find that number.",
+ f(L){let a,b;do{b=R(2,L<=2?9:12);a=R(1,b-1)}while(gcd(a,b)!==1);const m=R(2,L<=2?6:L<=4?9:12);
+  if(R(0,1))return bqq("num",`Complete the equivalent fraction. Find n: ${DF(a,b)} = ${DF("n",b*m)}`,a*m,[`Compare the bottoms: ${b} times what number equals ${b*m}?`,`Multiply the top, ${a}, by that same number.`],a*m);
+  return bqq("num",`Complete the equivalent fraction. Find n: ${DF("n",b)} = ${DF(a*m,b*m)}`,a,[`Compare the bottoms: ${b*m} divided by what number equals ${b}?`,`Divide the top, ${a*m}, by that same number.`],a)}},
+mixas:{name:"Adding and subtracting mixed numbers",r:"Add or subtract the fractions first, then the whole numbers. When subtracting, if the top fraction is too small, borrow 1 from the whole number and write it as a fraction (like 3/3 or 8/8). When adding, change an improper fraction into a whole number and a fraction. Always reduce.",
+ f(L){const k=L<=1?pick([0,1]):L===2?pick([1,2]):L===3?pick([2,3]):pick([3,4]);let w1,n1,d,w2,n2,num,den,op;
+  if(k<=3){d=pick(k<=1?[5,7,8,9,12]:[3,4,6,8,9,12]);
+   if(k===0){do{n1=R(1,d-1);n2=R(1,d-1)}while(n1+n2>=d);op="+"}
+   else if(k===1){n1=R(2,d-1);n2=R(1,n1-1);op="−"}
+   else if(k===2){do{n1=R(1,d-1);n2=R(1,d-1)}while(n1+n2<=d);op="+"}
+   else{do{n1=R(0,d-2);n2=R(n1+1,d-1)}while(0);op="−"}
+   w1=R(op==="−"?4:1,op==="−"?12:9);w2=op==="−"?R(1,w1-1):R(1,9);
+   const A=w1*d+n1,B=w2*d+n2;num=op==="+"?A+B:A-B;den=d}
+  else{const ds=pick([[2,3],[3,4],[4,6],[2,5],[3,8],[4,5],[6,8]]);const[d1,d2]=shuf(ds);n1=R(1,d1-1);n2=R(1,d2-1);op=pick(["+","−"]);w1=R(3,9);w2=op==="−"?R(1,w1-1):R(1,6);const D=d1*d2/gcd(d1,d2),A=(w1*d1+n1)*(D/d1),B=(w2*d2+n2)*(D/d2);num=op==="+"?A+B:A-B;den=D;
+   const v=bqF(num,den);return bqq("frac",`Simplify: ${bqMix(w1,n1,d1)} ${op} ${bqMix(w2,n2,d2)}`,v,[`The bottoms are different. Find a common denominator (the LCM of ${d1} and ${d2}) and rewrite both fractions.`,op==="−"?`Subtract the fractions. If the top fraction is too small, borrow 1 from the whole number first. Then subtract the whole numbers.`:`Add the fractions, then the whole numbers. If the fraction part is improper, change it to a whole number and a fraction.`,`Reduce the fraction part if you can.`],dDsp(num,den),{form:"mixed"})}
+  const v=bqF(num,den),first=k===3&&n1===0?String(w1):bqMix(w1,n1,d);
+  const how=op==="+"?[`Add the fractions: add the tops and keep the bottom.`,`Add the whole numbers.`,k===2?`The fraction is more than 1 (top bigger than bottom). Change it to a whole number and a fraction, and add that whole number on.`:`Reduce the fraction if you can.`]:[k===3?(n1===0?`You can't take ${DF(n2,d)} from nothing, so borrow 1 from ${w1}. Write that 1 as ${DF(d,d)}.`:`${DF(n1,d)} is smaller than ${DF(n2,d)}, so borrow 1 from ${w1}. Write that 1 as ${DF(d,d)} and add it to ${DF(n1,d)}.`):`Subtract the fractions: subtract the tops and keep the bottom.`,`Subtract the fractions, then subtract the whole numbers.`,`Reduce the fraction if you can.`];
+  return bqq("frac",`Simplify: ${first} ${op} ${bqMix(w2,n2,d)}`,v,how,dDsp(num,den),{form:"mixed"})}},
+mixmul:{name:"Multiplying fractions and mixed numbers",r:"Change mixed numbers and whole numbers to improper fractions. Cancel a top number with a bottom number when they share a factor. Multiply the tops and multiply the bottoms. Change the answer to a mixed number and reduce.",
+ f(L){let fs,txt;const mx=()=>{const d=pick([2,3,4,5,6,8]),n=coprime(d);return [R(1,6),n,d]},fr=()=>{const d=pick([3,4,5,6,7,8,9,10]),n=coprime(d);return [0,n,d]};
+  if(L<=1){fs=[fr(),fr()]}else if(L===2){fs=[fr(),[R(2,12),0,1]]}else if(L===3){fs=[mx(),mx()]}else if(L===4){fs=[fr(),mx(),mx()]}else{const a=mx();fs=null;const[n,d]=bqImp(...a);const v=bqF(n*n,d*d);return bqq("frac",`Simplify: (${bqMix(...a)})²`,v,[`The exponent 2 means multiply the number by itself.`,`Change ${bqMix(...a)} to an improper fraction first.`,`Multiply the tops and the bottoms, then write the answer as a mixed number and reduce.`],dDsp(n*n,d*d),{form:"mixed"})}
+  let N=1,D=1;fs.forEach(([w,n,d])=>{const[a,b]=bqImp(w,n,d);N*=a;D*=b});
+  txt=fs.map(([w,n,d])=>bqMix(w,n,d)).join(" · ");const v=bqF(N,D);
+  return bqq("frac",`Simplify: ${txt}`,v,[`Change every mixed number or whole number to an improper fraction (a whole number goes over 1).`,`Cancel any top number with any bottom number that share a factor.`,`Multiply the tops and multiply the bottoms. Write the answer as a mixed number if it is more than 1, and reduce.`],dDsp(N,D),{form:"mixed"})}},
+mixdiv:{name:"Dividing fractions and mixed numbers",r:"Change mixed numbers and whole numbers to improper fractions. Keep the first fraction, change ÷ to ×, and flip the second fraction (use its reciprocal). Then multiply and simplify.",
+ f(L){const mx=()=>{const d=pick([2,3,4,5,6,8]),n=coprime(d);return [R(1,6),n,d]},fr=()=>{const d=pick([3,4,5,6,7,8,9]),n=coprime(d);return [0,n,d]};let A,B;
+  if(L<=1){A=fr();B=fr()}else if(L===2){A=[R(2,12),0,1];B=fr()}else if(L===3){A=mx();B=[R(2,9),0,1]}else if(L===4){A=pick([[R(3,12),0,1],mx()]);B=mx()}
+  else{const a=mx();const[n,d]=bqImp(...a),B2=mx(),[bn,bd]=bqImp(...B2),N=n*n*bd,D=d*d*bn;return bqq("frac",`Simplify: (${bqMix(...a)})² ÷ ${bqMix(...B2)}`,bqF(N,D),[`Do the exponent first: multiply ${bqMix(...a)} by itself (as an improper fraction).`,`Then divide: keep the first fraction, change ÷ to ×, and flip the second fraction.`,`Multiply, then write the answer as a mixed number and reduce.`],dDsp(N,D),{form:"mixed"})}
+  const[an,ad]=bqImp(...A),[bn,bd]=bqImp(...B),N=an*bd,D=ad*bn;
+  return bqq("frac",`Simplify: ${bqMix(...A)} ÷ ${bqMix(...B)}`,bqF(N,D),[`Change each mixed number or whole number to an improper fraction.`,`Keep the first fraction, change ÷ to ×, and flip the second fraction upside down.`,`Multiply (cancel first if you can). Write the answer as a mixed number if it is more than 1, and reduce.`],dDsp(N,D),{form:"mixed"})}},
+pct:{name:"Fractional parts and percents",r:"Change a percent to a reduced fraction (for example 40% = 40/100 = 2/5). The bottom number tells how many equal parts to split the group into. Divide the total by the bottom number to find one part, then multiply by the number of parts you need.",
+ f(L){const k=L<=1?0:L===2?pick([0,1]):L===3?pick([1,2]):pick([1,2,3]);
+  if(k===0){const d=pick([3,4,5,6,8,10,12]),n=coprime(d),grp=pick([["students in the class","in the school band","in the band"],["marbles in the bag","red","red"],["players on the team","left-handed","left-handed"]]);
+   return bqq("frac",`${bqFracW(n,d)} of the ${grp[0]} are ${grp[1]}. What fraction of the ${grp[0]} are not ${grp[2]}?`,`${d-n}/${d}`,[`The whole group is ${DF(d,d)} (all the parts).`,`Take away the part that is ${grp[2]}: ${DF(d,d)} − ${DF(n,d)}.`],DF(d-n,d))}
+  if(k===1){const P=pick([[10,1,10],[20,1,5],[25,1,4],[30,3,10],[40,2,5],[60,3,5],[75,3,4],[80,4,5]]),T=P[2]*R(L>=4?6:3,L>=4?30:16),part=T/P[2]*P[1],not=R(0,1),thing=pick([["birds","robins"],["students","girls"],["cars in the lot","red"],["pages in the book","pictures"]]);
+   const is=thing[1]==="red"?"were red":thing[1]==="pictures"?"had pictures":`were ${thing[1]}`,isnt=thing[1]==="red"?"were not red":thing[1]==="pictures"?"did not have pictures":`were not ${thing[1]}`;
+   const v=not?T-part:part;
+   return bqq("num",`${P[0]}% of the ${T} ${thing[0]} ${is}. How many of the ${thing[0]} ${not?isnt:is}?`,v,[`Change ${P[0]}% to a reduced fraction: ${P[0]}% = ${DF(P[0],100)}, then reduce it.`,`The bottom of the reduced fraction tells how many equal parts. Divide ${T} by it to find the size of one part.`,not?`Find how many of the parts are left over (the ones that ${isnt}), and multiply that by the size of one part.`:`Multiply the size of one part by the top number.`],v)}
+  if(k===2){const d=pick([4,5,6,8,10,12]),n=coprime(d),T=d*R(3,L>=4?12:8),one=T/d;
+   return bqq("num",`${bqFracW(n,d)} of the ${T} wild ducks on the lake were wood ducks. The rest were mallards. How many mallards were on the lake?`,T-one*n,[`Split the ${T} ducks into ${d} equal parts. Divide to find how many ducks are in one part.`,`${n} of the parts are wood ducks, so the mallards are the other ${d-n} parts.`,`Multiply the size of one part by the number of mallard parts.`],T-one*n)}
+  const P=pick([[25,1,4],[75,3,4],[40,2,5],[60,3,5],[20,1,5],[80,4,5]]),T=pick([1000,2000,5000,800,1500]),part=T*P[1]/P[2],not=R(0,1),who=dName();
+  return bqq("num",`${who} led for ${P[0]}% of the ${comma(T)}-meter race. For how many meters did ${who} ${not?"not lead":"lead"}?`,not?T-part:part,[`Change ${P[0]}% to a reduced fraction.`,`Divide ${comma(T)} meters into that many equal parts (the bottom number) and find one part.`,not?`The part ${who} did not lead is the rest of the race. Count those parts and multiply.`:`Multiply one part by the top number.`],comma(not?T-part:part)+" meters")}},
+rect:{name:"Perimeter and area",r:"Perimeter is the distance around a shape: add all the sides. For a rectangle that is 2 × length + 2 × width. Area is how many square units cover the shape: length × width. Area uses square units.",
+ f(L){const k=L<=1?pick([0,1]):L===2?pick([1,2]):L===3?pick([2,3]):L===4?pick([3,4]):pick([4,5]);
+  if(k<=1){const s=R(3,12),per=k===0;return bqq("num",`A square has sides that are ${s} cm long. What is its ${per?"perimeter":"area"}?`,per?4*s:s*s,per?[`A square has 4 equal sides.`,`Perimeter: add all 4 sides, or multiply one side by 4.`]:[`Area of a square = side × side.`,`Area is measured in square centimeters.`],per?`${4*s} cm`:`${s*s} sq. cm`)}
+  if(k<=3){const w=R(3,12),l=2*w,per=k===2,giveL=R(0,1);
+   return bqq("num",`A rectangle is twice as long as it is wide. Its ${giveL?`length is ${l}`:`width is ${w}`} inches. What is its ${per?"perimeter":"area"}?`,per?2*l+2*w:l*w,[giveL?`Twice as long as wide means the length is 2 times the width. So the width is the length divided by 2.`:`Twice as long as wide means the length is 2 times the width.`,per?`Perimeter = length + width + length + width.`:`Area = length × width.`],per?`${2*l+2*w} in.`:`${l*w} sq. in.`)}
+  if(k===4){const s=R(3,15),P=4*s;return bqq("num",`A square has a perimeter of ${P} inches. What is the area of the square?`,s*s,[`A square has 4 equal sides. Divide the perimeter by 4 to find one side.`,`Area = side × side.`],`${s*s} sq. in.`)}
+  const A=[R(1,3),...(()=>{const d=pick([2,4,8]);return [coprime(d),d]})()],B=[R(1,3),...(()=>{const d=pick([2,3,4]);return [coprime(d),d]})()];const[an,ad]=bqImp(...A),[bn,bd]=bqImp(...B);
+  return bqq("frac",`A rectangle is ${bqMix(...A)} in. long and ${bqMix(...B)} in. wide. Calculate its area.`,bqF(an*bn,ad*bd),[`Area = length × width.`,`Change both mixed numbers to improper fractions, multiply, then write the answer as a mixed number and reduce.`,`Check: round each side to the nearest inch and multiply. Your answer should be close to that estimate.`],dDsp(an*bn,ad*bd)+" sq. in.",{form:"mixed"})}},
+units:{name:"Units of measure",r:"Use the conversion facts: 1 foot = 12 inches, 1 yard = 3 feet, 1 mile = 5280 feet, 1 minute = 60 seconds, 1 hour = 60 minutes, 1 quart = 4 cups = 32 ounces (1 cup = 8 ounces). To change a bigger unit into a smaller one, multiply.",
+ f(L){const k=L<=1?pick([0,1]):L===2?pick([0,1,4]):L===3?pick([1,3,4]):pick([2,3,4]);
+  if(k===0){const f=R(4,7),i=R(1,11);return bqq("num",`A high jumper cleared ${f} feet ${i} inches. How many inches did the jumper clear?`,f*12+i,[`1 foot = 12 inches, so multiply the feet by 12.`,`Then add the extra inches.`],`${f*12+i} inches`)}
+  if(k===1){const m=R(4,9),s=R(5,55),nm=dName();return bqq("num",`${nm} ran a mile in ${m} minutes ${s} seconds. How many seconds did it take ${nm} to run the mile?`,m*60+s,[`1 minute = 60 seconds, so multiply the minutes by 60.`,`Then add the extra seconds.`],`${m*60+s} seconds`)}
+  if(k===2){const n=R(1,3),f=pick([0,1]);if(f)return bqq("num",`A mile is 5280 feet. Three feet equal one yard. How many yards is ${n} mile${n>1?"s":""}?`,1760*n,[`First find the number of feet: ${n} × 5280.`,`Every 3 feet make 1 yard, so divide the feet by 3.`],`${comma(1760*n)} yards`);const y=R(4,30);return bqq("num",`How many inches are in ${y} yards? (1 yard = 3 feet, 1 foot = 12 inches)`,y*36,[`Change yards to feet: multiply by 3.`,`Change feet to inches: multiply by 12.`],`${y*36} inches`)}
+  if(k===3){const t=R(1,3);return bqq("num",`Two friends took ${BQ_NUMW[t]} cup${t>1?"s":""} of water in all from a full 1-quart container. How many ounces of water were left? (1 quart = 32 ounces, 1 cup = 8 ounces)`,32-8*t,[`Change the cups they took into ounces: each cup is 8 ounces.`,`Subtract that from the 32 ounces in a full quart.`],`${32-8*t} ounces`)}
+  const h=R(1,4),m=R(5,55);return bqq("num",`A movie lasted ${h} hour${h>1?"s":""} ${m} minutes. How many minutes long was the movie?`,h*60+m,[`1 hour = 60 minutes, so multiply the hours by 60.`,`Then add the extra minutes.`],`${h*60+m} minutes`)}},
+pow:{name:"Exponents and powers of 10",r:"An exponent tells how many times to use the base as a factor: 3⁴ = 3 · 3 · 3 · 3. When you multiply powers of 10, add the exponents. When you divide powers of 10, subtract the exponents.",
+ f(L){const k=L<=1?pick([0,4]):L===2?pick([0,1,4]):L===3?pick([1,2,3]):pick([1,2,3,5]);
+  if(k===0){const x=R(2,5),y=R(2,x<=3?4:3);return bqq("num",`Evaluate xʸ for x = ${x} and y = ${y}.`,Math.pow(x,y),[`Put the numbers in: xʸ means ${x} with an exponent of ${y}.`,`Use ${x} as a factor ${y} times and multiply.`],Math.pow(x,y))}
+  if(k===1){const x=R(2,9),y=R(2,9);return bqq("num",`Evaluate x² + y² for x = ${x} and y = ${y}.`,x*x+y*y,[`Square each number first (exponents come before adding): x² = ${x} · ${x} and y² = ${y} · ${y}.`,`Then add the two results.`],x*x+y*y)}
+  if(k===2){const a=R(2,8),b=R(2,8);return bqq("num",`Find the missing exponent: 10${dSup(a)} · 10${dSup(b)} = 10ᵐ. What is m?`,a+b,[`When you multiply powers of 10, add the exponents.`,`Check: 10${dSup(a)} has ${a} zeros and 10${dSup(b)} has ${b} zeros. How many zeros does the product have?`],a+b)}
+  if(k===3){const b=R(2,6),a=b+R(1,6);return bqq("num",`Find the missing exponent: 10${dSup(a)} ÷ 10${dSup(b)} = 10ⁿ. What is n?`,a-b,[`When you divide powers of 10, subtract the exponents.`,`Check by counting zeros: you cross off the same number of zeros from the top and the bottom.`],a-b)}
+  if(k===4){const b=pick([2,4,6,8,10]),cc=pick([2,4]),m=b*b/cc;return bqq("num",`Solve: ${b}² = ${cc}m`,m,[`Find ${b}² first: ${b} · ${b}.`,`${cc}m means ${cc} times m. Undo multiplying by dividing both sides by ${cc}.`],m)}
+  const a=R(6,10),b=R(2,a-1);return bqq("num",`Solve: ${a}² = m + ${b}²`,a*a-b*b,[`Find both squares first: ${a}² = ${a} · ${a} and ${b}² = ${b} · ${b}.`,`m plus ${b}² equals ${a}², so subtract to find m.`],a*a-b*b)}},
+seq:{name:"Sequences and function rules",r:"In a sequence rule, n is the term number (1st, 2nd, 3rd …). Put the term number in for n and follow the order of operations. For a function table, find one rule that works for every input and output.",
+ f(L){const k=L<=1?0:L===2?pick([0,2]):L===3?pick([1,2,3]):pick([1,3]);
+  if(k===0){const a=R(2,5),b=R(1,6),n=R(5,12),terms=[1,2,3,4].map(i=>a*i+b);return bqq("num",`The rule of this sequence is k = ${a}n + ${b}. Find the ${ord(n)} term.\n${terms.join(", ")}, …`,a*n+b,[`n is the term number, so use n = ${n}.`,`Multiply first (${a} × ${n}), then add ${b}.`],a*n+b)}
+  if(k===1){const b=R(0,3),n=R(5,8),terms=[1,2,3,4].map(i=>Math.pow(2,i)+b);return bqq("num",`The rule of this sequence is k = 2ⁿ${b?` + ${b}`:""}. Find the ${ord(n)} term.\n${terms.join(", ")}, …`,Math.pow(2,n)+b,[`n is the term number, so use n = ${n}.`,`Do the exponent first: 2 with an exponent of ${n} means ${n} twos multiplied together.`,b?`Then add ${b}.`:`That is the term.`],Math.pow(2,n)+b)}
+  if(k===2){const d=pick([4,6,8,10]),n=R(5,d+4),terms=[1,2,3,4].map(i=>dDsp(i,d));return bqq("frac",`The rule of this sequence is k = ${DF(1,d)}n. Find the ${ord(n)} term.\n${terms.join(", ")}, …`,bqF(n,d),[`${DF(1,d)}n means ${DF(1,d)} × n. Use n = ${n}.`,`Multiply, then reduce or write it as a mixed number.`],dDsp(n,d),{form:"mixed"})}
+  const a=R(2,4),b=R(1,5),ins=shuf([1,2,3,4,5,6,8,10,12]).slice(0,5).sort((x,y)=>x-y),rows=ins.map(x=>`${x} → ${a*x+b}`).join(",  ");
+  const right=`Output = ${a} × Input + ${b}`,opts=new Set([right,`Output = Input + ${a*ins[0]+b-ins[0]}`,`Output = ${a+1} × Input${b-ins[0]?(b-ins[0]>0?" + "+(b-ins[0]):" − "+(ins[0]-b)):""}`,`Output = ${a} × Input + ${b+1}`]);
+  return bqq("choice",`What is the rule for this function? (Input → Output)\n${rows}`,right,[`Try each rule on the first input. Then try it on the other inputs too.`,`The right rule must work for every row of the table, not just one.`],right,{options:shuf([...opts])})}},
+prob:{name:"Probability",r:"Probability = number of ways to win ÷ total number of equally likely outcomes. Write it as a reduced fraction. A prime number has exactly two factors, 1 and itself (1 is NOT prime).",
+ f(L){const N=L<=2?pick([6,8]):pick([8,10,12]),E=[["a prime number",x=>isPrimeN(x)],["an even number",x=>x%2===0],["a number greater than "+(N-3),x=>x>N-3],["a multiple of 3",x=>x%3===0],["an odd number",x=>x%2===1],["a number less than 4",x=>x<4]],e=pick(L<=1?E.slice(1,3):E);
+  const win=Array.from({length:N},(_,i)=>i+1).filter(e[1]).length;
+  return bqq("frac",`A spinner has ${N} equal sections numbered 1 through ${N}. With one spin, what is the probability the arrow will stop on ${e[0]}?`,`${dRed(win,N).join("/")}`,[`There are ${N} equal sections, so ${N} possible outcomes. That is the bottom of the fraction.`,`List the numbers 1 to ${N} and count the ones that are ${e[0]}. That is the top.`,`Reduce the fraction.`],dFs(win,N))}},
+solve:{name:"Solving equations",r:"Get the letter by itself by doing the opposite: undo + with −, undo − with +, undo × with ÷, undo ÷ with ×. Then check by putting your answer back into the equation.",
+ f(L){const k=L<=1?pick([0,1]):L===2?pick([0,1,2]):L===3?pick([2,3]):pick([3,4]),v=dVar();
+  if(k===0){const a=R(3,15),x=R(4,40),c=a*x;return bqq("num",`Solve: ${a}${v} = ${c}`,x,[`${a}${v} means ${a} times ${v}.`,`Undo multiplying by ${a}: divide ${c} by ${a}.`,`Check: ${a} times your answer should be ${c}.`],x)}
+  if(k===1){const x=R(2,12),q=R(5,30),c=x*q;return bqq("num",`Solve: ${DF(c,v)} = ${q}`,x,[`${c} divided by ${v} equals ${q}.`,`Ask: ${c} divided by what number gives ${q}? You can find it by dividing ${c} by ${q}.`],x)}
+  if(k===2){const x=R(20,90),b=R(15,80),s=x+b;return bqq("num",`Solve: ${v} + ${b} = ${s}`,x,[`Undo adding ${b}: subtract ${b} from ${s}.`,`Check: your answer plus ${b} should be ${s}.`],x)}
+  if(k===3){const d=pick([3,4,5,6,8,9]),n=coprime(d),w=R(2,8),tot=R(w+2,20);const N=tot*d-(w*d+n);return bqq("frac",`Solve: ${v} + ${bqMix(w,n,d)} = ${tot}`,bqF(N,d),[`Undo adding ${bqMix(w,n,d)}: subtract it from ${tot}.`,`To subtract from a whole number, borrow 1 from ${tot} and write it as ${DF(d,d)}.`,`Subtract the fractions, then the whole numbers.`],dDsp(N,d),{form:"mixed"})}
+  const d=pick([3,4,6,8,9]),n1=coprime(d),n2=coprime(d),w1=R(2,6),w2=R(2,6),N=(w1*d+n1)+(w2*d+n2);return bqq("frac",`Solve: ${bqMix(w1,n1,d)} = ${v} − ${bqMix(w2,n2,d)}`,bqF(N,d),[`${v} minus ${bqMix(w2,n2,d)} equals ${bqMix(w1,n1,d)}. Undo subtracting by adding ${bqMix(w2,n2,d)} to ${bqMix(w1,n1,d)}.`,`Add the fractions, then the whole numbers. If the fraction is improper, change it to a mixed number.`,`Reduce if you can.`],dDsp(N,d),{form:"mixed"})}},
+angle:{name:"Types of angles",r:"An acute angle is less than 90°. A right angle is exactly 90°. An obtuse angle is more than 90° but less than 180°. A straight angle is exactly 180° (a straight line). Two angles that make a straight line add up to 180°.",
+ f(L){if(L>=3&&R(0,1)){const a=R(20,160);return bqq("num",`Angle PQR and angle RQS sit side by side on a straight line PQS, so together they make a straight angle. If ∠PQR measures ${a}°, what is the measure of ∠RQS?`,180-a,[`Angles that make a straight line add up to 180°.`,`Subtract ${a}° from 180°.`],`${180-a}°`)}
+  const k=pick([0,0,1,2,2,3]),m=k===0?R(10,89):k===1?90:k===2?R(91,179):180,opts=["acute","right","obtuse","straight"];
+  return bqq("choice",`An angle measures ${m}°. What type of angle is it?`,opts[k],[`Compare the angle with 90° (a square corner) and with 180° (a straight line).`,`Less than 90° is acute. Exactly 90° is right. Between 90° and 180° is obtuse. Exactly 180° is straight.`],opts[k],{options:opts})}}
+};
+/* quizzes made from the book lesson pictures: add one entry for each new set of lessons */
+const BQ_LIST=[
+ {id:"c2-28-29",title:"Lessons 28–29",topics:"Mean (average) · Rounding · Estimating answers + mixed review",
+  newer:["mean","mean","mean","mean","half","range","roundw","roundw","roundw","roundm","roundm","est","est","est","earea"],
+  review:["lcm","lcm","pexp","redpf","equiv","mixas","mixas","mixmul","mixdiv","mixdiv","pct","pct","rect","units","units","pow","seq","prob","solve","angle"]}
+];
+const BQ_N=35,BQ_TRIES=3,BQ_UP=2,BQ_DOWN=2;
+const BQBY=Object.fromEntries(BQ_LIST.map(x=>[x.id,x]));
+function bqState(){S.bq=S.bq||{};const b=S.bq;b.runs=b.runs||{};b.hist=b.hist||{};b.lv=b.lv||{};return b}
+const bqRun=()=>view.qid?bqState().runs[view.qid]:null;
+/* new-lesson questions spread evenly through the review questions, never the same kind twice in a row */
+function bqPlan(Q){const A=shuf(Q.newer),B=shuf(Q.review),out=[];let a=0,b=0;
+ while(a<A.length||b<B.length){if(a<A.length&&(b>=B.length||(a+.5)/A.length<=(b+.5)/B.length))out.push(A[a++]);else out.push(B[b++])}
+ for(let t=0;t<200;t++){const i=out.findIndex((x,j)=>j>0&&x===out[j-1]);if(i<0)break;const j=R(0,out.length-1);if(out[j]!==out[i]&&out[j]!==out[i-1]&&(j===0||out[j-1]!==out[i])&&(j+1>=out.length||out[j+1]!==out[i])&&(i+1>=out.length||out[i+1]!==out[j]))[out[i],out[j]]=[out[j],out[i]]}
+ return out}
+/* skip questions whose answer happens to show up in the explanation (like 1/4 ÷ 1/4) */
+function bqLeak(q){if(q.type==="choice"||q.type==="pexp")return false;const how=q.how.join(" | "),pats=[];
+ if(q.type==="frac"){pats.push(q.final.replace(/[\[\]]/g,""));const pn=parseNum(q.answer);if(pn&&pn.kind!=="int")pats.push(`[[${pn.fn}/${pn.fd}]]`)}
+ else{const a=+String(q.answer).replace(/,/g,"");if(Math.abs(a)>=10)pats.push(String(a),comma(a))}
+ return pats.some(pt=>new RegExp("(^|[^0-9/.\\]])"+pt.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![0-9/])").test(how))}
+function bqGen(g,L,av){let q,t=0;do{q=qClean(BQG[g].f(L));t++}while(t<60&&((av&&av.has(q.text))||bqLeak(q)));return q}
+function bqItem(run,i){if(!run.items[i]){const g=run.plan[i],av=new Set(run.items.filter(Boolean).map(x=>x.q.text));run.items[i]={g,lv:run.L,q:bqGen(g,run.L,av),tries:[],res:null,t:0}}return run.items[i]}
+const bqMax=q=>q.type==="choice"&&q.options?Math.max(1,Math.min(BQ_TRIES,q.options.length-1)):BQ_TRIES;
+function bqPexp(q,raw){let s=String(raw).trim();if(!s)return {result:"format",msg:"Type an answer first."};
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("")).replace(/\s*\^\s*/g,"^").replace(/[·•×*xX]/g," ").trim();
+ if(/^[\d,]+$/.test(s))return {result:"format",msg:"Write it as a product of prime numbers, like 2^3 · 5^2."};
+ const fs=[];for(const t of s.split(/\s+/).filter(Boolean)){const m=t.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return {result:"format",msg:"Write it like 2^3 · 5^2 (type ^ for an exponent, and * or · between the factors)."};fs.push([+m[1],+(m[2]||1)])}
+ let prod=1;fs.forEach(([b,e])=>prod*=Math.pow(b,e));const target=+q.answer,bad=fs.find(([b])=>!isPrimeN(b));
+ if(prod!==target)return {result:"wrong",msg:`Those factors multiply to ${comma(prod)}, not ${comma(target)}.`};
+ if(bad)return {result:"wrong",msg:`${bad[0]} is not a prime number. Keep breaking it down.`};
+ const cnt={};fs.forEach(([b])=>cnt[b]=(cnt[b]||0)+1);if(Object.values(cnt).some(c=>c>1))return {result:"format",msg:"Use exponents: group the same primes together, for example write 2 · 2 · 2 as 2^3."};
+ return {result:"right"}}
+const bqCheck=(q,v)=>{v=String(v).replace(/°/g,"").replace(/\s*degrees?\s*$/i,"").trim();return q.type==="pexp"?bqPexp(q,v):lmCheck(q,v)};
+function bqStart(qid,fresh){const b=bqState();let run=b.runs[qid];
+ if(!run||run.done||fresh){run=b.runs[qid]={qid,plan:bqPlan(BQBY[qid]),items:[],i:0,L:Math.min(5,Math.max(1,b.lv[qid]||2)),up:0,dn:0,time:0,done:false,at:Date.now()}}
+ view={name:"bq",qid,t0:Date.now()};bqItem(run,run.i);save();render();window.scrollTo(0,0)}
+function bqTick(run,it){const now=Date.now(),d=Math.min(now-(view.t0||now),300000);if(it)it.t+=d;run.time=(run.time||0)+d;view.t0=now}
+function bqSubmit(val){const run=bqRun();if(!run||run.done)return;const it=bqItem(run,run.i);if(it.res)return;const r=bqCheck(it.q,val);
+ if(r.result==="format"){view.msg=r.msg+" (This did not use a try.)";render();return}
+ bqTick(run,it);it.tries.push(String(val).trim());view.msg=r.result==="wrong"?(r.msg||""):"";
+ if(r.result==="right"){it.res="right";S.pts=(S.pts||0)+1}else if(it.tries.length>=bqMax(it.q))it.res="missed";
+ if(it.res){/* hidden level: up after 2 first-try rights in a row, down after 2 misses in a row */
+  if(it.res==="right"&&it.tries.length===1){run.up++;run.dn=0;if(run.up>=BQ_UP&&run.L<5){run.L++;run.up=0}}
+  else if(it.res==="right")run.up=0;
+  else{run.up=0;run.dn++;if(run.dn>=BQ_DOWN&&run.L>1){run.L--;run.dn=0}}
+  S.log.push({t:"Book",quiz:run.qid,src:it.g,c:BQG[it.g].name,lv:it.lv,a:it.tries.length,ok:it.res==="right",at:Date.now(),text:it.q.text,final:it.q.final,tries:it.tries.slice(),ms:it.t,ans:it.q.answer,ty:it.q.type});if(S.log.length>3000)S.log=S.log.slice(-3000)}
+ save();render()}
+function bqScore(run){const its=run.items.filter(Boolean);let p=0;its.forEach(x=>{if(x.res==="right")p+=x.tries.length===1?1:.5});
+ return {first:its.filter(x=>x.res==="right"&&x.tries.length===1).length,later:its.filter(x=>x.res==="right"&&x.tries.length>1).length,miss:its.filter(x=>x.res==="missed").length,score:Math.round(100*p/run.plan.length)}}
+function bqFinish(run){run.done=true;run.end=Date.now();const sc=bqScore(run),b=bqState();run.score=sc.score;b.lv[run.qid]=run.L;
+ (b.hist[run.qid]=b.hist[run.qid]||[]).push({at:run.end,score:sc.score,time:run.time,first:sc.first,later:sc.later,miss:sc.miss,n:run.plan.length,missed:[...new Set(run.items.filter(x=>x.res!=="right").map(x=>x.g))]})}
+function bqNext(){const run=bqRun();if(!run||run.done)return;const n=run.i+1;if(n>=run.plan.length)bqFinish(run);else{run.i=n;bqItem(run,n)}view.msg="";view.t0=Date.now();save();render();window.scrollTo(0,0)}
+function bqView(){const run=bqRun();if(!run)return home();return header()+(run.done?bqResults(run):bqQView(run))}
+function bqQView(run){const it=bqItem(run,run.i),q=it.q,T=BQG[it.g],Q=BQBY[run.qid],max=bqMax(q),n=it.tries.length,open=!it.res,done=run.items.filter(x=>x&&x.res).length,pct=Math.round(100*done/run.plan.length);
+ const strip=`<div class="strip">${run.plan.map((_,j)=>{const x=run.items[j];return `<button tabindex="-1" class="${x&&x.res==="right"?(x.tries.length===1?"right":"tried"):x&&x.res==="missed"?"locked":""} ${j===run.i?"cur":""}" aria-label="Question ${j+1}" disabled>${j+1}</button>`}).join("")}</div>`;
+ const road=`<div class="bqroad" role="img" aria-label="${done} of ${run.plan.length} questions done"><div class="bqfill" style="width:${pct}%"></div><span class="bqcar" style="left:${pct}%;transform:translateX(-${pct}%)">${carSVG(myCar(),46)}</span><span class="bqflag" aria-hidden="true">🏁</span></div>`;
+ const top=`<section class="panel"><div class="row spread"><h2>📘 ${esc(Q.title)} quiz</h2><button class="btn" data-go="home">← Home (pauses)</button></div><div class="stats"><span>Question <b>${run.i+1}</b> of ${run.plan.length}</span><span style="font-size:1.3em">⏱ <b id="bqtimer">${fmtT(run.time)}</b></span><span>🏆 <b>${S.pts||0}</b></span></div>${road}${strip}</section>`;
+ let inp="";if(open){if(q.type==="choice")inp=`<div class="choices" role="group" aria-label="Choices">${q.options.map(o=>`<button data-bqch="${esc(o)}" style="font-size:18px">${fmt(o)}</button>`).join("")}</div>`;
+  else inp=`<form id="bqf" class="answer" autocomplete="off"><input id="bqans" placeholder="${q.type==="frac"?"like 3/4 or 2 1/2":q.type==="pexp"?"like 2^3 · 5^2":"Type your answer"}" aria-label="Your answer"><button class="btn primary" type="submit">Check</button></form>${q.type==="pexp"?`<p class="sub" style="margin:0">Type ^ for an exponent and * or · between the factors, like 2^3 * 3^2.</p>`:""}`}
+ const expl=`<div class="steps"><b>Explanation: how to solve it</b><ol>${q.how.map(x=>`<li>${fmt(x)}</li>`).join("")}</ol></div><div class="hintbox"><b>Remember:</b> ${fmt(T.r)}</div>`;
+ let fb="";if(view.msg)fb+=`<div class="fb info">${esc(view.msg)}</div>`;
+ if(it.res==="right")fb+=`<div class="fb ok">${CHEER[(run.i+n)%CHEER.length]} +1 🏆${n>1?" You fixed it yourself!":""}</div>`;
+ else if(it.res==="missed")fb+=`<div class="fb no">Not this time. Your answer${n>1?"s":""}: ${it.tries.map(fmt).join(" · ")}.</div>${expl}<p class="sub" style="margin:.3em 0 0">Study the explanation and work it again on paper. Problems like this one will come back.</p>`;
+ else if(n>0)fb+=`<div class="fb no">🔧 Pit stop! ${fmt(it.tries[n-1])} is not right. Read the explanation and try again (${max-n} ${max-n===1?"try":"tries"} left).</div>${expl}`;
+ const nextBtn=it.res?`<div class="row"><button class="btn primary" id="bqnext" data-bqnext="1">${run.i+1>=run.plan.length?"See my score":"Next →"}</button></div>`:"";
+ return top+`<article class="qcard"><span class="qlabel">Question ${run.i+1} · ${esc(T.name)}</span><div class="qtext bqtext">${fmt(q.text)}</div>${inp}${fb}${nextBtn}</article>`}
+function bqResults(run){const sc=bqScore(run),Q=BQBY[run.qid],pl=dpPlace(sc.score),its=run.items.filter(Boolean),miss=its.filter(x=>x.res!=="right"),byG={};
+ its.forEach(x=>{const o=byG[x.g]=byG[x.g]||{n:0,first:0};o.n++;if(x.res==="right"&&x.tries.length===1)o.first++});
+ const study=Object.keys(byG).filter(g=>byG[g].first<byG[g].n).sort((a,b)=>byG[a].first/byG[a].n-byG[b].first/byG[b].n);
+ return `<section class="panel"><div class="row spread"><h2>📘 ${esc(Q.title)} quiz results</h2><button class="btn" data-go="home">← Home</button></div>
+ <div class="podium"><span class="medal">${pl[0]}</span><div><p class="big-score" style="margin:0">${sc.score} / 100</p><p style="margin:0;font-weight:800">${pl[1]}</p></div>${carSVG(myCar(),110)}</div>
+ <p style="margin:0">⏱ Time: <b>${fmtT(run.time)}</b> · Right on the 1st try: <b>${sc.first}</b> · Fixed on a later try: <b>${sc.later}</b> · Not yet: <b>${sc.miss}</b></p>
+ <p class="sub" style="margin:0">Right on the first try = 1 point. Right on a later try = ½ point.</p>
+ ${study.length?`<h3 style="margin:.6em 0 .2em">Study these</h3><ul style="margin:0 0 0 1.2em;padding:0">${study.map(g=>`<li><b>${esc(BQG[g].name)}</b>: ${byG[g].first} of ${byG[g].n} right on the first try</li>`).join("")}</ul>`:`<div class="fb ok">Every question right on the first try. Excellent!</div>`}</section>
+ ${miss.length?`<section class="panel"><h2>Questions to work again</h2><p class="sub" style="margin:0">Read each explanation, then work the problem again on paper.</p>${miss.map(x=>`<div class="qcard" style="padding:14px"><span class="qlabel">${esc(BQG[x.g].name)}</span><div class="bqtext">${fmt(x.q.text)}</div><div class="tried-list">Your answers: ${x.tries.map(fmt).join(" · ")}</div><details><summary>Explanation</summary><div class="steps"><ol>${x.q.how.map(y=>`<li>${fmt(y)}</li>`).join("")}</ol></div><div class="hintbox"><b>Remember:</b> ${fmt(BQG[x.g].r)}</div></details></div>`).join("")}</section>`:""}
+ <div class="row"><button class="btn primary" data-go="home">Done</button><button class="btn" data-bqnew="${run.qid}">Take it again (new questions)</button></div>`}
+function bqHome(){const b=bqState();
+ return `<section class="panel" style="border:2.5px solid var(--accent)"><div class="row spread"><h2>📘 Book lesson quiz</h2><span class="sub">Saxon Math Course 2</span></div>
+ <ul class="sub" style="margin:.2em 0 .3em 1.2em;padding:0"><li><b>${BQ_N} questions</b> that use the same methods as your book lessons, mixed with review.</li><li>Miss one and you get an explanation, then you try again (up to 3 tries). The answer is never shown, so think it through!</li><li>Right on the first try = 1 point, right on a later try = ½ point. Timed and scored out of 100.</li></ul>
+ <div class="grid">${BQ_LIST.slice().reverse().map(Q=>{const run=b.runs[Q.id],h=b.hist[Q.id]||[],last=h[h.length-1],open=run&&!run.done,doneN=open?run.items.filter(x=>x&&x.res).length:0,best=h.length?Math.max(...h.map(x=>x.score)):null;
+  return `<div class="topic"><div class="row spread"><h3>${esc(Q.title)}</h3><span class="pill ${open?"mid":last?(last.score>=90?"done":"review"):"new"}">${open?`In progress: ${doneN} of ${run.plan.length}`:last?`Last score ${last.score}`:"Not taken yet"}</span></div><div class="meta">${esc(Q.topics)}</div>${h.length?`<div class="meta">Taken ${h.length} time${h.length>1?"s":""} · Best ${best}/100</div>`:""}<div class="row">${open?`<button class="btn primary" data-bqgo="${Q.id}">Continue the quiz (${doneN} of ${run.plan.length}) →</button>`:`<button class="btn ${last?"":"primary"}" data-bqnew="${Q.id}">${last?"Take it again (new questions)":"Start the quiz 📘"}</button>`}</div></div>`}).join("")}</div></section>`}
+function bqReport(){const b=bqState(),P=lmShowAns,L=(S.log||[]).filter(l=>l.t==="Book");
+ const rows=BQ_LIST.map(Q=>{const h=b.hist[Q.id]||[],last=h[h.length-1],run=b.runs[Q.id],open=run&&!run.done,ql=L.filter(l=>l.quiz===Q.id),byG={};
+  ql.forEach(l=>{const o=byG[l.src]=byG[l.src]||{n:0,first:0};o.n++;if(l.ok&&l.a===1)o.first++});
+  const weak=Object.keys(byG).filter(g=>byG[g].first/byG[g].n<.7).sort((x,y)=>byG[x].first/byG[x].n-byG[y].first/byG[y].n).slice(0,5).map(g=>`${BQG[g].name} (${byG[g].first}/${byG[g].n})`);
+  return `<tr><td><b>${esc(Q.title)}</b><br><span class="sub">${esc(Q.topics)}</span></td><td>${h.length}${open?` <span class="pill mid">in progress</span>`:""}</td><td>${last?`<b>${last.score}</b>/100<br><span class="sub">${new Date(last.at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>`:"—"}</td><td>${h.length?Math.max(...h.map(x=>x.score)):"—"}</td><td>${last?fmtT(last.time):"—"}</td><td>${weak.length?esc(weak.join(", ")):(ql.length?"None":"—")}</td>${P?`<td>${b.lv[Q.id]||2}${open?` (now ${run.L})`:""}</td>`:""}</tr>`}).join("");
+ const lastMiss=L.filter(l=>!l.ok).slice(-15).reverse();
+ return `<section class="panel"><h2>📘 Book lesson quizzes</h2><p class="sub" style="margin:0">${BQ_N}-question quizzes built from his book lessons. 1 point for right on the first try, ½ point for right on a later try. “Needs work” lists question types he got right on the first try less than 70% of the time.</p>
+ <div class="tablewrap"><table><thead><tr><th>Quiz</th><th>Taken</th><th>Last score</th><th>Best</th><th>Time</th><th>Needs work</th>${P?"<th>Level (hidden)</th>":""}</tr></thead><tbody>${rows}</tbody></table></div>
+ ${lastMiss.length?`<details><summary>Recently missed quiz questions (${lastMiss.length})</summary>${lastMiss.map(l=>`<div class="qcard" style="padding:12px;margin-top:8px"><span class="qlabel">${esc(l.c)}</span><div class="bqtext">${fmt(l.text)}</div><div class="tried-list">His answers: ${(l.tries||[]).map(fmt).join(" · ")}</div>${P?`<div class="sub">Correct answer: <b>${fmt(l.final)}</b></div>`:""}</div>`).join("")}${P?"":`<p class="sub">Unlock with your parent PIN at the bottom of this page to see the correct answers.</p>`}</details>`:""}</section>`}
+setInterval(()=>{const el=document.getElementById("bqtimer"),run=view.name==="bq"?bqRun():null;if(el&&run&&!run.done)el.textContent=fmtT((run.time||0)+Math.min(Date.now()-(view.t0||Date.now()),300000))},1000);
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const dd=b.dataset;
+ if(dd.bqnew)bqStart(dd.bqnew,true);else if(dd.bqgo)bqStart(dd.bqgo,false);else if(dd.bqch!==undefined)bqSubmit(dd.bqch);else if(dd.bqnext)bqNext()});
+app.addEventListener("submit",e=>{if(e.target.id==="bqf"){e.preventDefault();bqSubmit(document.getElementById("bqans").value)}});
 
 /* ===== EVENTS ===== */
 function startList(items,title,topic,total){let first=items.findIndex(x=>!S.q[x.id]||S.q[x.id].s==="open");if(first<0&&total&&items.length<total){items.push(makeOne(topic,lvOf(topic),new Set(items.map(x=>x.text))));save();first=items.length-1}view={name:"practice",items,i:first<0?0:first,title,topic,total};flash=null;render();window.scrollTo(0,0)}

@@ -407,8 +407,8 @@ function check(q,input){
     if(v.kind==="dec")return {result:"format",msg:"Write your answer as a fraction, like 3/4, not a decimal."};
     if(q.form==="improper"&&v.kind!=="frac")return {result:"format",msg:"Write it as an improper fraction, like 7/3."};
     if(!eq(v,ans))return {result:"wrong"};
-    if((v.kind==="frac"||v.kind==="mixed")&&gcd(v.fn,v.fd)!==1)return {result:"wrong",msg:"Your answer is equal, but it is not in lowest terms. Remember to reduce."};
-    if(v.kind==="mixed"&&v.fn>=v.fd)return {result:"wrong",msg:"The fraction part of a mixed number must be less than 1."};
+    if((v.kind==="frac"||v.kind==="mixed")&&gcd(v.fn,v.fd)!==1)return {result:"format",msg:"Your answer is equal. Now reduce it to lowest terms and type it again."};
+    if(v.kind==="mixed"&&v.fn>=v.fd)return {result:"format",msg:"The fraction part of a mixed number must be less than 1."};
     return {result:"right"};
   }
   return {result:"wrong"};

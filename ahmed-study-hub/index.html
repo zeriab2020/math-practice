@@ -115,7 +115,7 @@ function open(id,push=true){
  const a=APPS.find(x=>x.id===id);if(!a)return;
  if(!navigator.onLine&&!frames[id]){renderHome();return}
  let f=frames[id];
- if(!f){f=frames[id]=document.createElement("iframe");f.title=a.title;f.allow="microphone; autoplay; fullscreen; clipboard-write";f.src=a.url;
+ if(!f){f=frames[id]=document.createElement("iframe");f.title=a.title;f.allow="microphone; autoplay; fullscreen; clipboard-write";f.src=a.url+(a.url.includes("?")?"&":"?")+"fresh="+Date.now();
   $("loading").style.display="flex";f.addEventListener("load",()=>{$("loading").style.display="none";hook(f)});$("apps").appendChild(f)}
  Object.values(frames).forEach(x=>x.style.display=x===f?"block":"none");
  $("home").style.display="none";$("apps").style.display="block";$("homebtn").style.display="block";
